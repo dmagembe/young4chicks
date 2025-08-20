@@ -1,0 +1,54 @@
+section.herosection{
+    background-image:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(../img/pexels-roman-odintsov-6897351.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    
+}
+section.hero{
+    background-image:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(../img/pexels-duygugungor-21591149.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    
+}
+section.background{
+    background-image:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(../img/pexels-anurag-gusain-807847056-29038744.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+section.chick{
+    background-image:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(../img/pexels-tejinder-singh-sandher-69426198-18804649.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.card{
+    width: 18rem;
+}
+.navText:hover{
+    background-color:whitesmoke;
+    color: #0e8b51;
+    border-radius: 5px;
+}
+.firstB:hover{
+    background-color: #0e8b51;
+    color: whitesmoke;
+}
+.aboutus{
+    font-size: 1.1em;
+}
+.contactform{
+    background-color:#A5D6A7;
+}
+input.error, textarea.error{
+    outline: 3px solid red;
+}
+input.success, textarea.success{
+    outline: 3px solid green;
+}
+select.error{
+    outline: 3px solid red;
+
+}
+select.success{
+    outline: 3px solid green;
+}
+

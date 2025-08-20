@@ -1,0 +1,39 @@
+const mongoose=require('mongoose');
+const RequestSchema=new mongoose.Schema({
+    fullName:{
+        type:String,
+        required:true
+    },
+    email:{
+       type:String,
+        required:true 
+    },
+    contact:{
+        type:String,
+        required:true
+    },
+    quantity:{
+        type:Number,
+        required:true
+    },
+    type:{
+        type:String,
+        required:true
+    },
+    date:{
+        type:String,
+    },
+    farmerType:{
+        type:String,
+        required:true
+    },
+    totalPrice:{
+        type:Number,
+        
+    },
+    Rstatus:{
+        type:String,
+        required:true
+    }
+});
+module.exports=mongoose.model('chickRequests',RequestSchema)

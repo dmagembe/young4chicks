@@ -1,0 +1,384 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  link(rel='stylesheet' href='./styles/styles.css')
+  link(rel='stylesheet' href='./styles/bootstrap-5.3.6-dist/css/bootstrap.css')
+  title Young4Chicks
+nav.container-fluid.bg-success
+  nav.navbar.bg-success.align-text-center.align-items-center.mx-3.p-3
+    .container-lg
+      a.navbar-brand.text-white.d-inline.fw-bold(href='/managerDashboard')
+        img.d-inline-block(src='./img/young for chicks logo.jpg' alt='Logo' width='50' height='50')
+        |                     Young4Chicks
+      .d-flex
+        ul.d-inline.list-inline
+        li.nav-item.list-inline-item.navButton.firstB
+          a.btn.bg-white.text-success.fw-bold(href='/logout') log out
+section.container-fluid.m-1
+  .row
+    .col-md-4
+      .d-flex.flex-column.flex-shrink-0.text-white.bg-success
+        a.d-flex.align-items-center.text-center.m-3.text-white.text-decoration-none(href='/managerDashboard')
+          span.fs-4.fw-bold Manager DashBoard
+        hr
+        ul.nav.nav-pills.flex-column.mb-auto
+          li.nav-item.p-2
+            a#updateStock.nav-link.text-white(href='#updateStockArea')
+              | Update Chick Stock
+          li.p-2
+            a#chickRequest.nav-link.text-white.active(href='#chickRequestArea')
+              | Chick Requests
+          li.p-2
+            a#farmerList.nav-link.text-white(href='#farmerListArea')
+              | Farmer List
+          li.p-2
+            a#takenChicks.nav-link.text-white(href='#takenChicksArea')
+              | Taken Chicks
+          li.p-2
+            a#availableStock.nav-link.text-white(href='#availableStockArea')
+              | Available Stock
+          li.p-2
+            a#repList.nav-link.text-white(href='#epListArea')
+              | Sales Representative List
+          li.p-2
+            a#income.nav-link.text-white(href='#incomeArea' aria-current='page')
+              | Project income
+          li.p-2
+            a#profile.nav-link.text-white(href='#profileArea' aria-current='page')
+              | Profile
+    #updateStockArea.col-md-8.d-none
+      .row.justify-content-center.align-items-center
+        .col-md-9
+          h2.text-center.display-6.fw-bold.text-success.m-3 Add Chicks
+        .col-md-8
+          form#form.p-5.bg-light.rounded(action="chickStock" method="post")
+            .mb-3
+              label.form-label.fw-bold(for='quantity') Number of Chicks
+              input#quantity.form-control(type='number' name='quantity' placeholder='Enter quantity of chicks required')
+              .quantityError.text-danger.fst-italic
+            .mb-3
+              label.form-label.fw-bold(for='type') Type of Chicks
+              select#type.form-select(name='type')
+                option(value='') Select type of chicks
+                option(value='broiler') Broiler
+                option(value='layer') Layer
+              .typeError.text-danger.fst-italic
+            .mb-3
+              label.form-label.fw-bold(for='chickPeriod') Period of Chicks(Days)
+              input#chickPeriod.form-control(type='number' name='chickPeriod')
+              .chickPeriodError.text-danger.fst-italic
+            .mb-3
+              label.form-label.fw-bold(for='date') Date
+              input#date.form-control(type='date' name='date')
+              .dateError.text-danger.fst-italic
+            .mb-3
+              label.form-label.fw-bold(for='state') Chicks State
+              select#state.form-select(name='state')
+                option(value='') Select state of chicks
+                option(value='healthy') Healthy
+                option(value='fair') Fair
+              .stateError.text-danger.fst-italic
+            .mb-3
+              label.form-label.fw-bold(for='comment') Comment
+              br
+              textarea#comment.form-control(name='comment')
+              .commentError.text-danger.fst-italic
+            button.btn.btn-success.fw-bold(type='submit') Add Chicks
+    #farmerListArea.col-md-8.d-none
+      .row.justify-content-center.align-items-center
+        .col-md-9
+          h2.text-center.display-6.fw-bold.text-success.m-3 Farmer&apos;s List
+        .col-md-11
+          table.table.table-success.table-striped.container-fluid
+            thead
+              tr
+                th Name
+                th Email
+                th NIN 
+                th Age 
+                th Recommender NIN
+                th Contact
+            tbody
+              if  users.length 
+                each user in users
+                  if user.role==="farmer"
+                    tr
+                        th #{user.fullName}
+                        td #{user.email}
+                        td #{user.NIN}
+                        td #{user.age}
+                        td #{user.recommenderNIN}
+                        td #{user.contact}
+    #chickRequestArea.col-md-8
+      .row.justify-content-center.align-items-center
+        .col-md-9
+          h2.text-center.display-6.fw-bold.text-success.m-3 Chick Requests
+        .col-md-11
+          table.table.table-success.table-striped.container-fluid
+            thead
+              p.text-success.h3.text-decoration-underline.text-center.fw-bold Layers Requests
+              tr
+                th Name
+                th Email
+                th Number of Chicks
+                th Type of chicks
+                th Request date
+                th Contact
+                th Approve
+            tbody
+              if  requests.length 
+                each request in requests 
+                  if request.type==='layer'
+                    if request.Rstatus==='Pending'
+                      tr
+                          th #{request.fullName}
+                          td #{request.email}
+                          td #{request.quantity}
+                          td #{request.type}
+                          td #{request.date}
+                          td #{request.contact}
+                          td 
+                            form(action="/approve/" + request._id method="post")
+                              button.btn.btn-primary(type="submit") Approve
+          table.table.table-success.table-striped.container-fluid
+            thead
+              p.text-success.h3.text-decoration-underline.text-center.fw-bold Broiler Requests
+              tr
+                th Name
+                th Email
+                th Number of Chicks
+                th Type of chicks
+                th Request date
+                th Contact
+                th Approve
+            tbody
+              if  requests.length 
+                each request in requests 
+                  if request.type==='broiler'
+                    if request.Rstatus==='Pending'
+                      tr
+                          th #{request.fullName}
+                          td #{request.email}
+                          td #{request.quantity}
+                          td #{request.type}
+                          td #{request.date}
+                          td #{request.contact}
+                          td 
+                            form(action="/approve/" + request._id method="post")
+                              button.btn.btn-primary(type="submit") Approve
+
+            
+    #takenChicksArea.col-md-8.d-none
+      .row.justify-content-center.align-items-center
+        .col-md-9
+          h2.text-center.display-6.fw-bold.text-success.m-3 Taken Requests
+        .col-md-11
+          table.table.table-success.table-striped.container-fluid
+            thead
+              p.text-success.h3.text-decoration-underline.text-center.fw-bold Taken Layers Requests
+              tr
+                th Name
+                th Email
+                th Number of Chicks
+                th Type of chicks
+                th Request date
+                th Contact
+                th Status
+            tbody
+              if  requests.length 
+                each request in requests 
+                  if request.type==='layer'
+                    if request.Rstatus==='Taken'
+                      tr
+                          th #{request.fullName}
+                          td #{request.email}
+                          td #{request.quantity}
+                          td #{request.type}
+                          td #{request.date}
+                          td #{request.contact}
+                          td 
+                            a.btn.btn-success #{request.Rstatus}
+          table.table.table-success.table-striped.container-fluid
+            thead
+              p.text-success.h3.text-decoration-underline.text-center.fw-bold Taken Broiler Requests
+              tr
+                th Name
+                th Email
+                th Number of Chicks
+                th Type of chicks
+                th Request date
+                th Contact
+                th Status
+            tbody
+              if  requests.length 
+                each request in requests 
+                  if request.type==='broiler'
+                    if request.Rstatus==='Taken'
+                      tr
+                          th #{request.fullName}
+                          td #{request.email}
+                          td #{request.quantity}
+                          td #{request.type}
+                          td #{request.date}
+                          td #{request.contact}
+                          td 
+                            a.btn.btn-success #{request.Rstatus}
+    #availableStockArea.col-md-8.d-none
+      .row.justify-content-center.align-items-center
+        .col-md-9
+          h2.text-center.display-6.fw-bold.text-success.m-3 Available Stock
+        .col-md-11
+          table.table.table-success.table-striped.container-fluid
+            thead
+              p.text-success.h3.text-decoration-underline.text-center.fw-bold Layers
+              tr
+                th Chick Type
+                th Quantity
+                th Period(Days)
+                th State
+                th Request date
+                th Comment
+            tbody
+              if  stocks.length 
+                each stock in stocks 
+                  if stock.type==='layer'
+                    tr
+                        th #{stock.type}
+                        td #{stock.quantity}
+                        td #{stock.chickPeriod}
+                        td #{stock.state}
+                        td #{stock.date}
+                        td #{stock.comment}
+              else
+                tr
+                  td(colspan="6") No layer available.
+          table.table.table-success.table-striped.container-fluid
+            thead
+              p.text-success.h3.text-decoration-underline.text-center.fw-bold Broiler
+                tr
+                  th Chick Type
+                  th Quantity
+                  th Period(Days)
+                  th State
+                  th Request date
+                  th Comment
+            tbody
+              if  stocks.length 
+                each stock in stocks 
+                  if stock.type==='broiler'
+                    tr
+                        td #{stock.type}
+                        td #{stock.quantity}
+                        td #{stock.chickPeriod}
+                        td #{stock.state}
+                        td #{stock.date}
+                        td #{stock.comment}
+              else
+                tr
+                  td(colspan="6") No broiler available.
+          .row.align-item-center-justify 
+            .col-sm-3.m-3
+              p.card-text.p-3.text-center.bg-success.text-white.h5.fw-bold 
+                strong Total Broiler Chicks: 
+                span #{stocks.filter(stock => stock.type === 'broiler').reduce((sum, stock) => sum + parseInt(stock.quantity), 0)}
+            .col-sm-3.m-4
+              p.card-body.p-3.text-center.bg-success.text-white.h5.fw-bold  
+                strong Total Layer Chicks: 
+                span #{stocks.filter(stock => stock.type === 'layer').reduce((sum, stock) => sum + parseInt(stock.quantity), 0)}
+            .col-sm-3.m-4
+              p.card-body.p-3.text-center.bg-success.text-white.h5.fw-bold  
+                strong Total Chicks: 
+                span #{stocks.reduce((sum, stock) => sum + parseInt(stock.quantity), 0)}
+
+
+
+    #repListArea.col-md-8.d-none
+      .row.justify-content-center.align-items-center
+        .col-md-9
+          h2.text-center.display-6.fw-bold.text-success.m-3 Sales Representative List
+        .col-md-11
+          table.table.table-success.table-striped.container-fluid
+            thead
+              tr
+                th Name
+                th Email
+                th Gender
+                th Age 
+                th Contact
+            tbody
+              if  users.length 
+                each user in users
+                  if user.role==='salesRep'
+                    tr
+                        th #{user.fullName}
+                        td #{user.email}
+                        td #{user.gender}
+                        td #{user.age}
+                        td #{user.contact}
+    #incomeArea.col-md-8.d-none
+      .row.justify-content-center.align-items-center
+        .col-md-9
+          h2.text-center.display-6.fw-bold.text-success.m-3 Project Income
+        .col-md-11
+          table.table.table-success.table-striped.container-fluid
+            thead
+              tr
+                th Name
+                th Email
+                th NIN 
+                th Age 
+                th Chicks taken
+                th Amount Paid
+            tbody
+              if  requests.length 
+                each request in requests
+                  if request.Rstatus==="Taken"
+                    tr
+                        th #{request.fullName}
+                        td #{request.email}
+                        td #{request.NIN}
+                        td #{request.age}
+                        td #{request.quantity}
+                        td #{request.totalPrice}
+              else
+                tr
+                  td No income to display.
+          h4.text-center.fw-bold.text-success Total Income: #{totalIncome}
+
+    #profileArea.col-md-7.d-none
+      h2.text-center.display-g.fw-bold.text-success.m-3.managerRegitration
+        | Manager Registration
+      form#form.p-5.bg-light.rounded(action='updateManagerProfile' method='post')
+      
+        .mb-3
+          label.form-label.fw-bold(for='fullName') Name
+          input#fullName.form-control(type='text' name='fullName' value=manager.fullName)
+          .fullNameError.text-danger.fst-italic
+        .mb-3
+          label.form-label.fw-bold(for='email') Email
+          input#email.form-control(type='text' name='email' value=manager.email)
+          .emailError.text-danger.fst-italic
+        .mb-3
+          label.form-label.fw-bold(for='contact') Contact
+          input#contact.form-control(type='text' name='contact' value=manager.contact)
+          .contactError.text-danger.fst-italic
+        .d-none
+          label.form-label.fw-bold.d-none(for='role') Role
+          input#role.form-control(type='text' name='role' value='manager')
+        button.btn.btn-success.fw-bold(type='submit') Update Profile
+footer.bg-success.py-3
+  nav.container-lg
+    nav.navbar.bg-body-success.align-text-center
+      .container-fluid
+        a.navbar-brand.text-white.fw-bold(href='/')
+          img.d-inline-block(src='./img/young for chicks logo.jpg' alt='Logo' width='100' height='100')
+          |                     Young4Chicks
+        ul.d-inline.list-inline.align-text-center.align-items-center
+          li.nav-item.list-inline-item.mx-4
+            a.nav-link.text-white(aria-current='page' href='#updateStock') Top
+
+    p.h5.text-white.text-center located at ndejje municipality grounds makindye Ssabagabo
+    p.h5.text-white.text-center @Young4Chicks copyright 2025
+script(src='managerDasboard.js')
+script(src='chicks.js')
